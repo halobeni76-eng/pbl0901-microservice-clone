@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microservice | Search Car</title>
+  <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid">
+  <h2>Search Car Data</h2>
+  <form method="GET" action="/searchcar" class="form-inline" style="margin-bottom:16px">
+    <select name="ms" class="form-control" style="margin-right:8px">
+      <option value="MS1" {% if servermana=='MS1' %}selected{% endif %}>MS1 (DB-A)</option>
+      <option value="MS2" {% if servermana=='MS2' %}selected{% endif %}>MS2 (DB-A)</option>
+      <option value="MS3" {% if servermana=='MS3' %}selected{% endif %}>MS3 (DB-B)</option>
+    </select>
+    <div class="input-group">
+      <input type="text" name="q" class="form-control" placeholder="Cari nama, brand, model..." value="{{ query }}">
+      <span class="input-group-btn">
+        <button type="submit" class="btn btn-primary">Cari</button>
+      </span>
+    </div>
+    {% if query %}<a href="/searchcar" class="btn btn-default" style="margin-left:8px">Reset</a>{% endif %}
+  </form>
+
+  {% if query %}
+  <p>Hasil dari <strong>{{servermana}}</strong> untuk "<strong>{{query}}</strong>": {{rows|length}} data.</p>
+  {% endif %}
+
+  {% if rows %}
+  <table class="table table-bordered">
+    <thead><tr><th>ID</th><th>Name</th><th>Brand</th><th>Model</th><th>Price</th><th>Description</th></tr></thead>
+    <tbody>
+    {% for data in rows %}
+      <tr>
+        <td>{{data.id}}</td>
+        <td>{{data.carname}}</td>
+        <td>{{data.carbrand}}</td>
+        <td>{{data.carmodel}}</td>
+        <td>{{data.carprice}}</td>
+        <td>{{data.description}}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% elif query %}
+  <p class="text-muted">Tidak ada data yang cocok.</p>
+  {% endif %}
+  <a href="/" class="btn btn-default">← Kembali</a>
+</div>
+<script src="../static/js/bootstrap.min.js"></script>
+</body>
+</html>

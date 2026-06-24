@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microservice | Edit Car</title>
+  <link href="../static/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container-fluid">
+  <h2>Edit Car — {{servermana}} (ID: {{car.id}})</h2>
+  <div class="col-md-5">
+    <form method="POST" action="/updatecarsave/{{servermana}}/{{car.id}}">
+      <div class="form-group">
+        <label>Car Name</label>
+        <input type="text" name="carName" class="form-control" value="{{ car.carname }}" required>
+      </div>
+      <div class="form-group">
+        <label>Brand</label>
+        <input type="text" name="carBrand" class="form-control" value="{{ car.carbrand }}" required>
+      </div>
+      <div class="form-group">
+        <label>Model</label>
+        <input type="text" name="carModel" class="form-control" value="{{ car.carmodel }}" required>
+      </div>
+      <div class="form-group">
+        <label>Price</label>
+        <input type="text" name="carPrice" class="form-control" value="{{ car.carprice }}" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <input type="text" name="description" class="form-control" value="{{ car.description }}">
+      </div>
+      <button type="submit" class="btn btn-primary">Simpan</button>
+      <a href="/updatecar/{{servermana}}" class="btn btn-default">Batal</a>
+    </form>
+  </div>
+</div>
+<script src="../static/js/bootstrap.min.js"></script>
+</body>
+</html>
